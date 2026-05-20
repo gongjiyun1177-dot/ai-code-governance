@@ -1,0 +1,84 @@
+# AI Code Governance — Lint Rules
+# Patterns that AI coding assistants commonly get wrong
+
+rules:
+  - id: AI001
+    name: bare-except-pass
+    message: "AI-generated try/except with bare pass hides errors silently"
+    severity: high
+    patterns:
+      - "**/*.py"
+    regex: "except.*:\\s*(pass|#.*)$"
+    fix: "Replace with specific exception handling and logging"
+
+  - id: AI002
+    name: unused-ai-import
+    message: "AI often imports libraries it doesn't actually use"
+    severity: medium
+    patterns:
+      - "**/*.py"
+    regex: "^import (os|json|re|sys|random|datetime|collections|typing|pathlib) # unused"
+
+  - id: AI003
+    name: placeholder-todo
+    message: "AI left TODO/FIXME without owner or ticket reference"
+    severity: medium
+    patterns:
+      - "**/*.{py,js,ts,go,rs,java}"
+    regex: "(TODO|FIXME|HACK):?\\s*$"
+
+  - id: AI004
+    name: hallucinated-api
+    message: "AI may call non-existent methods on standard library objects"
+    severity: high
+    patterns:
+      - "**/*.py"
+    regex: "\\.(get_all|fetch_all|read_all|list_all)\\((?!self)"
+
+  - id: AI005
+    name: hardcoded-secret
+    message: "AI pasted what looks like a credential or API key"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts,yml,yaml,json,env}"
+    regex: "(api_key|apikey|secret|password|token|auth)\\s*=\\s*['\"][a-zA-Z0-9_\\-]{20,}"
+
+  - id: AI006
+    name: missing-input-validation
+    message: "AI-generated function takes user input without validation"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts}"
+    regex: "def (handle|process|execute|run)\\(.*request.*\\):"
+
+  - id: AI007
+    name: over-eager-abstraction
+    message: "AI created abstraction for single use case"
+    severity: info
+    patterns:
+      - "**/*.{py,js,ts,go,rs}"
+    regex: "^class (Base|Abstract)"
+
+  - id: AI008
+    name: comment-repeats-code
+    message: "AI-generated comment restates obvious code"
+    severity: info
+    patterns:
+      - "**/*"
+    regex: "^\\s*(#|//|--|<!--)\\s*(set|get|create|update|delete|add|remove|check|find|calculate)"
+
+  - id: AI009
+    name: try-except-all-dbs
+    message: "AI wraps entire DB transaction in try/except without rollback"
+    severity: high
+    patterns:
+      - "**/*.py"
+    regex: "try:.*(execute|commit|save|create|update|delete).*except.*:"
+
+  - id: AI010
+    name: no-pagination
+    message: "AI queried all rows without pagination"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts}"
+    regex: "\\.(all|objects|find)\\(\\)$"

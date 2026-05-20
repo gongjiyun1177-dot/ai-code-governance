@@ -1,0 +1,66 @@
+# Security-specific rules for AI-generated code
+
+rules:
+  - id: SEC001
+    name: sql-injection
+    message: "AI-generated raw SQL query — use parameterized queries"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts,go,rs,java}"
+    regex: "(execute|cursor\\.execute|rawQuery|db\\.run)\\([f'\\\"]"
+
+  - id: SEC002
+    name: xss-output
+    message: "AI outputting unsanitized user data to HTML"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts,jsx,tsx,html}"
+    regex: "(innerHTML|dangerouslySetInnerHTML|document\\.write)\\("
+
+  - id: SEC003
+    name: command-injection
+    message: "AI shelling out with user input"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts,go,rs}"
+    regex: "(os\\.system|subprocess\\.call|exec|eval)\\(.*\\+"
+
+  - id: SEC004
+    name: insecure-deserialization
+    message: "AI using pickle/marshal on untrusted data"
+    severity: high
+    patterns:
+      - "**/*.py"
+    regex: "(pickle|marshal|yaml)\\.(load|loads)\\("
+
+  - id: SEC005
+    name: missing-csrf
+    message: "AI wrote POST handler without CSRF protection"
+    severity: medium
+    patterns:
+      - "**/*.{py,js,ts}"
+    regex: "@app\\.(post|put|patch|delete).*\\n(?!.*csrf)"
+
+  - id: SEC006
+    name: open-redirect
+    message: "AI redirecting to user-supplied URL"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts}"
+    regex: "(redirect|Redirect|location\\.href)\\s*=\\s*(request|req|params|query)\\."
+
+  - id: SEC007
+    name: path-traversal
+    message: "AI concatenating user input into file path"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts,go,rs}"
+    regex: "(open|read|write|fopen)\\(.*\\+.*(file|path|name|dir)"
+
+  - id: SEC008
+    name: jwt-none-algorithm
+    message: "AI may accept JWT with 'none' algorithm"
+    severity: high
+    patterns:
+      - "**/*.{py,js,ts}"
+    regex: "jwt\\.(decode|verify)\\(.*algorithms"

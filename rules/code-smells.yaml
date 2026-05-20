@@ -1,0 +1,37 @@
+# AI-specific code smell patterns
+
+rules:
+  - id: SMELL001
+    name: copy-paste-block
+    message: "AI copied a block 3+ times — extract to function"
+    severity: medium
+    patterns:
+      - "**/*.{py,js,ts,go,rs}"
+
+  - id: SMELL002
+    name: nested-callback-hell
+    message: "AI-generated deeply nested callbacks — refactor to async/await"
+    severity: medium
+    patterns:
+      - "**/*.{js,ts}"
+
+  - id: SMELL003
+    name: magic-number
+    message: "AI used unexplained numeric literal"
+    severity: info
+    patterns:
+      - "**/*"
+
+  - id: SMELL004
+    name: long-function
+    message: "AI wrote function exceeding reasonable length — split it"
+    severity: low
+    patterns:
+      - "**/*.{py,js,ts,go,rs,java}"
+
+  - id: SMELL005
+    name: empty-state-handler
+    message: "AI wrote state handler with empty body — likely unfinished"
+    severity: medium
+    patterns:
+      - "**/*.{jsx,tsx,js,ts}"
